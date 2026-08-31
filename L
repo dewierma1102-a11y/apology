@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>I'm Sorry</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background: linear-gradient(135deg, #ffe6eb 0%, #ffd1dc 100%);
+      font-family: 'Comic Sans MS', 'Chalkboard SE', 'Segoe UI', cursive, sans-serif;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+      color: #5c3d46;
+    }
+
+    .card {
+      background: rgba(255, 255, 255, 0.9);
+      border-radius: 24px;
+      padding: 30px 24px;
+      max-width: 480px;
+      width: 100%;
+      text-align: center;
+      box-shadow: 0 10px 25px rgba(255, 182, 193, 0.4);
+      border: 3px solid #ffb6c1;
+      position: relative;
+    }
+
+    .decorations {
+      font-size: 2rem;
+      margin-bottom: 12px;
+      animation: float 3s ease-in-out infinite;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-8px); }
+    }
+
+    h1 {
+      font-size: 1.5rem;
+      margin-bottom: 24px;
+      line-height: 1.4;
+      color: #d65a7a;
+    }
+
+    .btn-group {
+      display: flex;
+      justify-content: center;
+      gap: 16px;
+    }
+
+    button {
+      background-color: #ff94b4;
+      color: white;
+      border: none;
+      padding: 12px 28px;
+      font-size: 1.1rem;
+      font-weight: bold;
+      border-radius: 50px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      box-shadow: 0 4px 10px rgba(255, 148, 180, 0.4);
+    }
+
+    button:hover {
+      background-color: #ff7aa2;
+      transform: scale(1.05);
+    }
+
+    button:active {
+      transform: scale(0.95);
+    }
+
+    .response-box {
+      display: none;
+      font-size: 1.05rem;
+      line-height: 1.6;
+      color: #4a3339;
+      background: #fff0f4;
+      padding: 20px;
+      border-radius: 16px;
+      border: 2px dashed #ff94b4;
+      animation: fadeIn 0.5s ease-in-out forwards;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .hidden {
+      display: none !important;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="card">
+    <div class="decorations">🐰 💖 🐰</div>
+
+    <h1 id="main-title">Hi... I'm really sorry, would you forgive me?</h1>
+
+    <div id="btn-container" class="btn-group">
+      <button onclick="handleResponse('yes')">Yes</button>
+      <button onclick="handleResponse('no')">No</button>
+    </div>
+
+    <div id="yes-text" class="response-box">
+      Thanks a lot for forgiving me. I know I messed up big time and really hurt your feelings. I was so stupid for doing that, I should've never talked behind your back to other people. I totally get why you were mad at me. 💖
+    </div>
+
+    <div id="no-text" class="response-box">
+      I'm so, so sorry. I just want you to know how much I regret doing this. I was being so dumb talking about you behind your back, and I honestly hate that I did that. You've always been such a great friend to me, and I just wanted to apologize properly. So even if you can't forgive me right now, that's totally okay—I just want to learn from this and be a better person. Feel free to be mad at me for what I did, I deserve it. This is definitely a huge lesson for me. Thanks for being my friend, I really hope I can be better from now on, and I hope you're always happy. 🌸
+    </div>
+  </div>
+
+  <script>
+    function handleResponse(option) {
+      // Permanently hide the question title and button group
+      document.getElementById('main-title').classList.add('hidden');
+      document.getElementById('btn-container').classList.add('hidden');
+
+      // Display only the chosen response
+      if (option === 'yes') {
+        document.getElementById('yes-text').style.display = 'block';
+      } else if (option === 'no') {
+        document.getElementById('no-text').style.display = 'block';
+      }
+    }
+  </script>
+
+</body>
+</html>
